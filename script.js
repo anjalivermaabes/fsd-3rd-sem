@@ -1,17 +1,31 @@
 
-function searchWord() {
-    let word = document.getElementById("word").value;
+function searchPokemon() {
+    const name = document.getElementById("pokemonName").value.trim().toLowerCase();
+    const result = document.getElementById("result");
 
-    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word)
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("result").innerHTML = data[0].word;
+    if (name === "") {
+        result.innerHTML = "Please enter a Pokemon name or ID!";
+        return;
+    }
 
-        document.getElementById("meaning").innerHTML =
-        data[0].meanings[0].definitions[0].definition;
-    })
-    .catch(() => {
-        document.getElementById("result").innerHTML = "Word not found!";
-        document.getElementById("meaning").innerHTML = "";
-    });
+    result.innerHTML = "Loading...";
+
+    fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Pokemon not found");
+            }
+            return response.json();
+        })
+        .then(data => {
+            result.innerHTML = `
+                <h2>${data.name.toUpperCase()}</h2>
+                <img src="${data.sprites.front_default}" alt="${data.name}">
+                <p><b>ID:</b> ${data.id}</p>
+                <p><b>Type:</b> ${data.types.map(t => t.type.name).join(", ")}</p>
+            `;
+        })
+        .catch(error => {
+            result.innerHTML = "Pokemon not found! Please try again.";
+        });
 }

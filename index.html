@@ -1,21 +1,26 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Dictionary</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Pokedex</title>
+
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-    <h1>My Dictionary</h1>
+    <h1>My Pokedex</h1>
 
-    <input type="text" id="word" placeholder="Enter a word">
-    <button onclick="searchWord()">Search</button>
+    <input type="text" id="pokemonName"
+        placeholder="Enter Pokemon name or ID">
 
-    <h2 id="result"></h2>
-    <p id="meaning"></p>
+    <button onclick="searchPokemon()">Search</button>
 
-    <script src="script.js"></script>
+    <div id="result"></div>
+
+    <script src="./script.js"></script>
 
 </body>
 </html>

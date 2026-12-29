@@ -1,27 +1,36 @@
 
 body {
     text-align: center;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     background-color: #f2f2f2;
-    margin-top: 100px;
+    padding: 20px;
 }
 
 h1 {
-    color: purple;
+    color: red;
 }
 
 input {
     padding: 10px;
-    width: 200px;
+    width: 220px;
 }
 
 button {
-    padding: 10px;
-    background-color: purple;
+    padding: 10px 15px;
+    background-color: red;
     color: white;
     border: none;
+    cursor: pointer;
 }
 
-h2 {
-    color: blue;
+#result {
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    width: 300px;
+    border-radius: 10px;
+}
+
+img {
+    width: 150px;
 }

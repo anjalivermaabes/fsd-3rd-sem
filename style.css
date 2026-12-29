@@ -1,0 +1,27 @@
+
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: #f2f2f2;
+    margin-top: 100px;
+}
+
+h1 {
+    color: purple;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px;
+    background-color: purple;
+    color: white;
+    border: none;
+}
+
+h2 {
+    color: blue;
+}
